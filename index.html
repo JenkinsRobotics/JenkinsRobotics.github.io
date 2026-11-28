@@ -1,82 +1,361 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
-    <meta name="generator" content="Jekyll v4.1.1">
-    <title>Cover Template · Bootstrap</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jenkins Robotics — Open-source local-first cognitive AI (JaegerAI), robot operating systems (JaegerOS), hardware dashboards (NexusUI), and the Aether creative & engineering suite.">
+<meta property="og:title" content="Jenkins Robotics — Open-Source AI, Robotics & Engineering Suite">
+<meta property="og:description" content="Explore JaegerAI v1.0.1, JaegerOS, JaegerAvatar, JaegerArena, NexusUI, and the Aether open creative & engineering apps.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0e14">
+<title>Jenkins Robotics — Open-Source AI, Robotics &amp; Engineering</title>
+<link rel="icon" type="image/png" href="https://jenkinsrobotics.com/wp-content/uploads/2021/04/cropped-cropped-Jenkins-logo-transparent-1.png">
+<style>
+  :root {
+    --bg:        #0a0e14;
+    --bg2:       #0d1117;
+    --panel:     #11161d;
+    --panel2:    #161b22;
+    --fg:        #c9d1d9;
+    --heading:   #f0f6fc;
+    --muted:     #8b949e;
+    --border:    #21262d;
+    --border2:   #30363d;
+    --accent:    #58a6ff;
+    --accent2:   #79c0ff;
+    --accent3:   #1f6feb;
+    --green:     #3fb950;
+    --radius:    12px;
+    --mono:      'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans:      -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/4.5/examples/cover/">
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background: var(--bg);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent2); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    <!-- Bootstrap core CSS -->
-<link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(10, 14, 20, 0.88);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--heading); }
+  .brand img { border-radius: 6px; }
+  .nav-links { display: flex; align-items: center; gap: 20px; }
+  .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: var(--heading); }
 
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
-      }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    border: 1px solid var(--border2); color: var(--heading); background: var(--panel);
+    transition: transform .12s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent2); }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent3), var(--accent));
+    color: #fff; border-color: var(--accent3);
+    box-shadow: 0 4px 20px rgba(88, 166, 255, 0.25);
+  }
+  .btn.primary:hover { color: #fff; filter: brightness(1.08); }
 
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-     #background{
-       background-image: url(img/cover.jpg);
-       box-shadow: inset 0 0 0 1000px rgba(0,0,0,.4);
-    } 
-    #margin {
-      margin-top: 10px;
-     margin-bottom: 10px;
-      margin-right: 10px;
-      margin-left: 10px;
-      }
+  .hero {
+    position: relative;
+    padding: 96px 0 76px;
+    background:
+      linear-gradient(180deg, rgba(10, 14, 20, 0.72), rgba(10, 14, 20, 0.94)),
+      url('img/cover.jpg') center/cover no-repeat;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent2); background: rgba(88,166,255,0.12);
+    border: 1px solid rgba(88,166,255,0.3); padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    margin: 0 0 18px; font-size: clamp(34px, 5vw, 56px); line-height: 1.08;
+    letter-spacing: -0.03em; color: var(--heading); max-width: 860px;
+  }
+  .grad {
+    background: linear-gradient(120deg, var(--accent2), var(--accent), #a5d6ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { font-size: clamp(16px, 2vw, 19px); color: #b9c4d0; max-width: 740px; margin: 0 0 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    </style>
+  .featured {
+    margin-top: 44px;
+    background: linear-gradient(135deg, rgba(31,111,235,0.14), rgba(17,22,29,0.92));
+    border: 1px solid rgba(88,166,255,0.35);
+    border-radius: 16px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+  }
+  .feat-badge {
+    display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    color: var(--green); background: rgba(63,185,80,0.14);
+    border: 1px solid rgba(63,185,80,0.35); padding: 2px 10px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .featured h2 { margin: 0 0 8px; font-size: 26px; color: var(--heading); letter-spacing: -0.02em; }
+  .featured p { margin: 0; color: var(--fg); max-width: 680px; font-size: 15px; }
+  .feat-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    <!-- Custom styles for this template -->
-    <link href="css/cover.css" rel="stylesheet">
-  </head>
-  <body class="text-center" id="background">
-    <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column" >
-  <header class="masthead mb-auto" >
-    <div class="inner">
-      <h3 class="masthead-brand">Jenkins Robotics</h3>
-      <nav class="nav nav-masthead justify-content-center">
-        <a class="nav-link active" href="https://jenkinsrobotics.github.io">GITHUB</a>
-        <a class="nav-link" href="https://jenkinsrobotics.com">WEBSITE</a>
-        <a class="nav-link" href="https://bit.ly/2DgZyuq">YOUTUBE</a>
-        <a class="nav-link" href="https://discord.gg/sAnE5pRVyT">DISCORD</a>
-      </nav>
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  section:nth-of-type(odd) { background: var(--bg2); }
+  section:nth-of-type(even) { background: var(--bg); }
+  .sec-tag { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+  h2.h { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 34px); color: var(--heading); letter-spacing: -0.02em; }
+  .sub { color: var(--muted); max-width: 720px; margin: 0 0 32px; font-size: 15.5px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    transition: border-color .16s ease, transform .16s ease;
+  }
+  .card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 6px; font-size: 17.5px; color: var(--heading); }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .card-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; font-weight: 600; }
+
+  footer { border-top: 1px solid var(--border); background: #070a0f; padding: 44px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; align-items: center; }
+  .foot-brand { display: flex; align-items: center; gap: 14px; }
+  .foot-title { font-weight: 700; color: var(--heading); font-size: 15px; }
+  .foot-sub { color: var(--muted); font-size: 13.5px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; }
+
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+    .featured { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="https://jenkinsrobotics.com/wp-content/uploads/2021/04/cropped-cropped-Jenkins-logo-transparent-1.png" alt="Jenkins Robotics" width="30" height="30">
+      <span>Jenkins Robotics</span>
+    </a>
+    <div class="nav-links">
+      <a href="#jaeger">Jaeger Ecosystem</a>
+      <a href="#aether">Aether Suite</a>
+      <a href="#hardware">Hardware</a>
+      <a href="https://jenkinsrobotics.com" target="_blank" rel="noopener">Website</a>
+      <a href="https://bit.ly/2DgZyuq" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://discord.gg/sAnE5pRVyT" target="_blank" rel="noopener">Discord</a>
+      <a class="btn" href="https://github.com/JenkinsRobotics" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </header>
+  </div>
+</nav>
 
-  <main role="main" class="inner cover" >
-    <h1 class="cover-heading">Welcome to Jenkins Robotics.</h1>
-    <br>
-    <p class="lead">For project files click "Github Repositories". To watch our videos click "Youtube". Want to help our channel/projects? Consider becoming a Patreon, Click on the link below to become a supporter!</p>
-    <br>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open-Source AI · Robotics · Creative &amp; Engineering Tools</div>
+    <h1>Engineering the future, <span class="grad">one robot and local-first app at a time.</span></h1>
     <p class="lead">
-      <a href="https://github.com/JenkinsRobotics" class="btn btn-lg btn-secondary" id="margin">Github Repositories</a> 
-      <a href="https://jenkinsrobotics.com" class="btn btn-lg btn-secondary" id="margin">WEBSITE</a> 
-      <a href="https://bit.ly/2DgZyuq" class="btn btn-lg btn-secondary" id="margin">YOUTUBE</a>
-      <a href="https://www.patreon.com/JenkinsRobotics" class="btn btn-lg btn-secondary" id="margin">PATREON</a>
-
+      Welcome to the Jenkins Robotics open-source hub — home of the modular <strong>Jaeger</strong> cognitive AI &amp; robotics ecosystem, the <strong>Aether</strong> self-hosted creative/CAD suite, and our hardware builds.
     </p>
-  </main>
-
-  <footer class="mastfoot mt-auto">
-    <div class="inner">
-      <p>Cover template for <a href="https://getbootstrap.com/">Bootstrap</a>, by <a href="https://twitter.com/mdo">@mdo</a>.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://jenkinsrobotics.github.io/JaegerAI/">Explore JaegerAI v1.0.1</a>
+      <a class="btn" href="https://github.com/JenkinsRobotics" target="_blank" rel="noopener">All GitHub Repositories</a>
+      <a class="btn" href="https://bit.ly/2DgZyuq" target="_blank" rel="noopener">YouTube</a>
+      <a class="btn" href="https://www.patreon.com/JenkinsRobotics" target="_blank" rel="noopener">Patreon</a>
     </div>
-  </footer>
-</div>
+
+    <div class="featured">
+      <div>
+        <span class="feat-badge">FEATURED RELEASE · v1.0.1 LIVE</span>
+        <h2>JaegerAI — Cross-Platform Local-First Cognitive Platform</h2>
+        <p>
+          30 standalone Python packages + 6 React 19 UI packages with zero external infrastructure daemons. Now shipping <strong>Jaeger Core</strong> for macOS (Apple Silicon &amp; Intel), Linux, and Windows x64 alongside the full 32 GB Apple Silicon stack, Gateway-owned Authorized Task Handling, OWASP Model Risk Cards, and 24/7 voice &amp; VRM avatar presence.
+        </p>
+      </div>
+      <div class="feat-actions">
+        <a class="btn primary" href="https://github.com/JenkinsRobotics/JaegerAI/releases/latest" target="_blank" rel="noopener">Download Core v1.0.1</a>
+        <a class="btn" href="https://jenkinsrobotics.github.io/JaegerAI/">Docs &amp; Overview</a>
+        <a class="btn" href="https://github.com/JenkinsRobotics/JaegerAI" target="_blank" rel="noopener">Source</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="jaeger">
+  <div class="wrap">
+    <div class="sec-tag">Jaeger Ecosystem</div>
+    <h2 class="h">Modular AI, Voice, Avatars &amp; Robot Control</h2>
+    <p class="sub">Independent, Apache-2.0 / open-source repositories designed to work standalone or together over clean contracts.</p>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>JaegerAI</h3>
+          <p>Persistent, local-first cognitive AI platform: portable cross-platform Jaeger Core + full 32 GB Apple Silicon stack, 5-Tab Studio UI, Authorized Task Handling, and provider telemetry.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://jenkinsrobotics.github.io/JaegerAI/">Project Page →</a>
+          <a href="https://github.com/JenkinsRobotics/JaegerAI" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/JenkinsRobotics/JaegerAI/releases/latest" target="_blank" rel="noopener">Releases</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>JaegerOS</h3>
+          <p>The Jaeger robot operating framework — bus, nodes, modules &amp; slots, supervisor, safety, wire contract, and capability layer. Useful with or without AI.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://jenkinsrobotics.github.io/JaegerOS/">Project Page →</a>
+          <a href="https://github.com/JenkinsRobotics/JaegerOS" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>JaegerAvatar</h3>
+          <p>Create, customize, and interact with animated AI characters — standalone VRM avatar application with portable character packs and JaegerAI control link.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://jenkinsrobotics.github.io/JaegerAvatar/">Project Page →</a>
+          <a href="https://github.com/JenkinsRobotics/JaegerAvatar" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>NexusUI</h3>
+          <p>Hardware control dashboards in Python: describe devices and get a live, drag-and-drop workbench with gauges, trends, alarms, and fail-closed interlocks.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://jenkinsrobotics.github.io/NexusUI/">Project Page →</a>
+          <a href="https://github.com/JenkinsRobotics/NexusUI" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>JaegerArena</h3>
+          <p>Unified evaluation and training arena for AI agents: benchmark skills, score trajectories, and track measurable improvement across models.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/JenkinsRobotics/JaegerArena" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Jaeger Modules (Agent · Kokoro · Whisper · Animation)</h3>
+          <p>Pluggable JaegerOS slot engines: embeddable AI mind, Apple-Silicon Kokoro TTS, two-pass Whisper STT, and RGBA animation rendering.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/JenkinsRobotics/jaeger-module-agent" target="_blank" rel="noopener">Agent</a>
+          <a href="https://jenkinsrobotics.github.io/jaeger-module-kokoro/">Kokoro TTS</a>
+          <a href="https://jenkinsrobotics.github.io/jaeger-module-whisper/">Whisper STT</a>
+          <a href="https://jenkinsrobotics.github.io/jaeger-module-animation/">Animation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aether">
+  <div class="wrap">
+    <div class="sec-tag">Aether Suite</div>
+    <h2 class="h">Self-Hosted Open Creative &amp; Engineering Web Apps</h2>
+    <p class="sub">Local-first alternatives to proprietary CAD, vector illustration, sketching, animatronics, and projection mapping software.</p>
+    <div class="grid">
+      <div class="card">
+        <div><h3>AetherStudio</h3><p>Self-hosted server for the Aether suite — accounts, sessions, document storage, and administration on your own machine.</p></div>
+        <div class="card-links"><a href="https://github.com/JenkinsRobotics/AetherStudio" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+      <div class="card">
+        <div><h3>Aether-CAD</h3><p>3D parametric parts, assemblies, and production drawings — an open alternative to SolidWorks, Onshape, and Shapr3D.</p></div>
+        <div class="card-links"><a href="https://github.com/JenkinsRobotics/Aether-CAD" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+      <div class="card">
+        <div><h3>Aether-Vector &amp; Aether-Sketch</h3><p>Vector illustration, graphic design, and freehand pressure-sensitive sketching — open alternatives to Illustrator and Procreate.</p></div>
+        <div class="card-links">
+          <a href="https://github.com/JenkinsRobotics/Aether-Vector" target="_blank" rel="noopener">Aether-Vector</a>
+          <a href="https://github.com/JenkinsRobotics/Aether-Sketch" target="_blank" rel="noopener">Aether-Sketch</a>
+        </div>
+      </div>
+      <div class="card">
+        <div><h3>Aether-Animation, Aether-Map &amp; Aether-IO</h3><p>Servo animatronics timeline, Raspberry Pi projection mapping, and motion-hardware electronics &amp; wiring schematics.</p></div>
+        <div class="card-links">
+          <a href="https://github.com/JenkinsRobotics/Aether-Animation" target="_blank" rel="noopener">Animation</a>
+          <a href="https://github.com/JenkinsRobotics/Aether-Map" target="_blank" rel="noopener">Map</a>
+          <a href="https://github.com/JenkinsRobotics/Aether-IO" target="_blank" rel="noopener">IO</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hardware">
+  <div class="wrap">
+    <div class="sec-tag">Hardware &amp; Maker Builds</div>
+    <h2 class="h">Open Hardware, 3D Printers &amp; Experimental Builds</h2>
+    <div class="grid">
+      <div class="card">
+        <div><h3>VoiceLLM</h3><p>Real-time, completely offline voice AI assistant integrating local STT, LLM, and TTS without cloud dependencies.</p></div>
+        <div class="card-links"><a href="https://github.com/JenkinsRobotics/VoiceLLM" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+      <div class="card">
+        <div><h3>Jenkins3D &amp; Starship Mini Rocket</h3><p>Custom CoreXY 3D printer files and open-source starship mini rocket hardware &amp; flight code.</p></div>
+        <div class="card-links">
+          <a href="https://github.com/JenkinsRobotics/Jenkins3D" target="_blank" rel="noopener">Jenkins3D</a>
+          <a href="https://github.com/JenkinsRobotics/starshiprocket" target="_blank" rel="noopener">Starship Rocket</a>
+        </div>
+      </div>
+      <div class="card">
+        <div><h3>Templates &amp; Circuit Assets</h3><p>JaegerTemplate, engineering/design repo templates, and Affinity Designer circuit symbol assets.</p></div>
+        <div class="card-links">
+          <a href="https://jenkinsrobotics.github.io/JaegerTemplate/">JaegerTemplate</a>
+          <a href="https://github.com/JenkinsRobotics/affinity-circuit-symbols-asset" target="_blank" rel="noopener">Circuit Symbols</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <img src="https://jenkinsrobotics.com/wp-content/uploads/2021/04/cropped-cropped-Jenkins-logo-transparent-1.png" alt="Jenkins Robotics" width="38" height="38" loading="lazy">
+      <div>
+        <div class="foot-title">Jenkins Robotics</div>
+        <div class="foot-sub">&ldquo;Engineering the future, one robot at a time.&rdquo;</div>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/JenkinsRobotics" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://jenkinsrobotics.com" target="_blank" rel="noopener">Website</a>
+      <a href="https://bit.ly/2DgZyuq" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://discord.gg/sAnE5pRVyT" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.patreon.com/JenkinsRobotics" target="_blank" rel="noopener">Patreon</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
