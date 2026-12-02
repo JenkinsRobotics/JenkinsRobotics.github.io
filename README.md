@@ -78,8 +78,10 @@ The following is a breakdown of the different folders and the files contained in
 
     &nbsp;
 4. **Indext**
-   - *Pindex.html*
-     - Simple HTML page 
+   - *index.html*
+     - The site's home page
+   - *legacy.html*
+     - The earlier home page, linked from the footer as "Legacy site"
     
   
       
