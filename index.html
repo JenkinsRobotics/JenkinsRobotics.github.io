@@ -165,8 +165,8 @@
   .featured p { margin: 0; color: var(--fg); max-width: 680px; font-size: 15px; }
   .feat-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-  section { padding: 72px 0; border-top: 1px solid var(--border); }
-  /* Each section's dotted grid, and its fade-in as it scrolls into view (the script at the end of the page). */
+  section { padding: 84px 0; border-top: 1px solid var(--border); }
+  /* Each section's dotted grid, as on JaegerAI's page. */
   section { position: relative; }
   section:nth-of-type(odd) {
     background-color: var(--bg2);
@@ -175,17 +175,12 @@
   }
   section:nth-of-type(even) {
     background-color: var(--bg);
-    background-image: radial-gradient(circle, rgba(88,166,255,0.04) 1px, transparent 1.4px);
+    background-image: radial-gradient(circle, rgba(88,166,255,0.035) 1px, transparent 1.4px);
     background-size: 28px 28px;
   }
-  .hero, section { opacity: 0; transform: translateY(24px); transition: opacity .65s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1); }
-  .hero.in, section.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .hero, section { opacity: 1 !important; transform: none !important; transition: none; }
-  }
   #featured .sec-tag { margin-bottom: 18px; }
-  .sec-tag { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
-  h2.h { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 34px); color: var(--heading); letter-spacing: -0.02em; }
+  .sec-tag { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
+  h2.h { margin: 0 0 12px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.16; letter-spacing: -0.02em; color: var(--heading); }
   /* The roadmap timeline of the Jaeger site template. */
   .roadmap { margin-top: 44px; position: relative; }
   .roadmap::before { content: ""; position: absolute; left: 18px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent3), transparent); }
@@ -197,7 +192,7 @@
   .milestone h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.04em; }
   .milestone h3 { margin: 0 0 8px; color: var(--heading); font-size: 17px; letter-spacing: -0.01em; }
   .milestone p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-  .sub { color: var(--muted); max-width: 720px; margin: 0 0 32px; font-size: 15.5px; }
+  .sub { color: var(--muted); max-width: 760px; margin: 0 0 36px; font-size: 16px; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .card {
@@ -509,18 +504,6 @@
     </div>
   </div>
 </footer>
-
-<noscript><style>.hero, section { opacity: 1; transform: none; }</style></noscript>
-<script>
-  // Fades each section in once, as on the Jaeger project pages.
-  const reveal = (entries) => { for (const e of entries) if (e.isIntersecting) e.target.classList.add('in'); };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(reveal, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.hero, section').forEach(el => io.observe(el));
-  } else {
-    document.querySelectorAll('.hero, section').forEach(el => el.classList.add('in'));
-  }
-</script>
 
 </body>
 </html>
