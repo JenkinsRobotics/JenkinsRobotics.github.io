@@ -161,6 +161,17 @@
   section:nth-of-type(even) { background: var(--bg); }
   .sec-tag { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
   h2.h { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 34px); color: var(--heading); letter-spacing: -0.02em; }
+  /* The roadmap timeline of the Jaeger site template. */
+  .roadmap { margin-top: 44px; position: relative; }
+  .roadmap::before { content: ""; position: absolute; left: 18px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent3), transparent); }
+  .milestone { position: relative; padding: 0 0 28px 56px; }
+  .milestone::before { content: ""; position: absolute; left: 11px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--bg2), 0 0 12px var(--glow); }
+  .milestone.done::before { background: var(--accent); }
+  .milestone.next::before { background: var(--bg); border-color: var(--accent2); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px var(--bg2), 0 0 12px var(--glow); } 50% { box-shadow: 0 0 0 4px var(--bg2), 0 0 22px var(--accent2); } }
+  .milestone h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.04em; }
+  .milestone h3 { margin: 0 0 8px; color: var(--heading); font-size: 17px; letter-spacing: -0.01em; }
+  .milestone p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
   .sub { color: var(--muted); max-width: 720px; margin: 0 0 32px; font-size: 15.5px; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -201,6 +212,7 @@
       <a href="#jaeger">Jaeger Ecosystem</a>
       <a href="#aether">Aether Suite</a>
       <a href="#hardware">Hardware</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="https://jenkinsrobotics.com" target="_blank" rel="noopener">Website</a>
       <a href="https://www.youtube.com/@Jenkins_Robotics" target="_blank" rel="noopener">YouTube</a>
       <a href="https://discord.gg/sAnE5pRVyT" target="_blank" rel="noopener">Discord</a>
@@ -383,6 +395,35 @@
           <a href="https://jenkinsrobotics.github.io/JaegerTemplate/">JaegerTemplate</a>
           <a href="https://github.com/JenkinsRobotics/affinity-circuit-symbols-asset" target="_blank" rel="noopener">Circuit Symbols</a>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-tag">Roadmap</div>
+    <h2 class="h">Where we started, and where we are going</h2>
+    <div class="roadmap">
+      <div class="milestone done">
+        <h4>2020</h4>
+        <h3>Launched the YouTube channel</h3>
+      </div>
+      <div class="milestone done">
+        <h4>2021</h4>
+        <h3>Started the master's program</h3>
+      </div>
+      <div class="milestone done">
+        <h4>2025</h4>
+        <h3>Graduated from the master's program</h3>
+      </div>
+      <div class="milestone next">
+        <h4>2026 — Now</h4>
+        <h3>Preparing new Jaeger and Aether development</h3>
+      </div>
+      <div class="milestone">
+        <h4>2027 — Next</h4>
+        <h3>Return to YouTube</h3>
       </div>
     </div>
   </div>
