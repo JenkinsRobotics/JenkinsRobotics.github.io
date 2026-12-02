@@ -80,7 +80,7 @@
     position: relative;
     padding: 96px 0 76px;
     background:
-      linear-gradient(180deg, rgba(10, 14, 20, 0.72), rgba(10, 14, 20, 0.94)),
+      linear-gradient(180deg, rgba(10, 14, 20, 0.90), rgba(10, 14, 20, 0.97)),
       url('img/cover.jpg') center/cover no-repeat;
     border-bottom: 1px solid var(--border);
     overflow: hidden;
@@ -140,8 +140,12 @@
   .lead { font-size: clamp(16px, 2vw, 19px); color: #b9c4d0; max-width: 740px; margin: 0 0 28px; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
+  /* The hero's row of figures, as on JaegerAI's page. */
+  .stats { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .stat { background: rgba(17, 22, 29, 0.85); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .stat-val { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--heading); line-height: 1.15; }
+  .stat-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
   .featured {
-    margin-top: 44px;
     background: linear-gradient(135deg, rgba(31,111,235,0.14), rgba(17,22,29,0.92));
     border: 1px solid rgba(88,166,255,0.35);
     border-radius: 16px;
@@ -180,6 +184,7 @@
     .hero, section { opacity: 1 !important; transform: none !important; transition: none; }
   }
   .sec-tag::before { content: "// "; }
+  #featured .sec-tag { margin-bottom: 18px; }
   .sec-tag { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
   h2.h { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 34px); color: var(--heading); letter-spacing: -0.02em; }
   /* The roadmap timeline of the Jaeger site template. */
@@ -274,9 +279,21 @@
       <a class="btn" href="https://www.patreon.com/JenkinsRobotics" target="_blank" rel="noopener">Patreon</a>
     </div>
 
+    <div class="stats">
+      <div class="stat"><div class="stat-val">22,000</div><div class="stat-lbl">YouTube views</div></div>
+      <div class="stat"><div class="stat-val">900+</div><div class="stat-lbl">Subscribers</div></div>
+      <div class="stat"><div class="stat-val">4,000</div><div class="stat-lbl">Likes</div></div>
+      <div class="stat"><div class="stat-val">16</div><div class="stat-lbl">Videos</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="featured">
+  <div class="wrap">
+    <div class="sec-tag">Featured Release</div>
     <div class="featured">
       <div>
-        <span class="feat-badge">FEATURED RELEASE · v1.0.1 LIVE</span>
+        <span class="feat-badge">v1.0.1 LIVE</span>
         <h2>JaegerAI — Cross-Platform Local-First Cognitive Platform</h2>
         <p>
           30 standalone Python packages + 6 React 19 UI packages with zero external infrastructure daemons. Now shipping <strong>Jaeger Core</strong> for macOS (Apple Silicon &amp; Intel), Linux, and Windows x64 alongside the full 32 GB Apple Silicon stack, Gateway-owned Authorized Task Handling, OWASP Model Risk Cards, and 24/7 voice &amp; VRM avatar presence.
@@ -289,7 +306,7 @@
       </div>
     </div>
   </div>
-</header>
+</section>
 
 <section id="jaeger">
   <div class="wrap">
